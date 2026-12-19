@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bumi · primera prueba de la web</title>
+<meta name="claude:search" content="Prototipo de la web de Bumi, una marca de anillos de plata hechos bajo pedido. Se ve cada anillo en 3D, se elige la talla y se envía el encargo por WhatsApp o correo. Estilo pastel difuminado con lavanda, rosa y verde salvia y un acento rosa intenso, con letra sin serifa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f7f2f8,#1b1720);--ink:light-dark(#2a2430,#f3ecf5);--soft:light-dark(#6d6475,#b9afc0);
+--lav:light-dark(#c3c9f2,#4a4a7a);--rose:light-dark(#f2cfe6,#6a3f5f);--sage:light-dark(#9db39c,#445a47);
+--pink:#ff2e72;--card:light-dark(#ffffffb3,#2a2430b3);--line:light-dark(#2a243018,#f3ecf522)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+a{color:inherit}
+h1,h2,h3{line-height:1.05;margin:0;font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(30px,5vw,46px);margin-bottom:12px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+
+header{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 70%,transparent);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
+.logo{font-weight:800;font-size:26px;letter-spacing:-.04em;text-decoration:none}
+.logo span{color:var(--pink)}
+nav{display:flex;gap:18px;font-size:15px;flex-wrap:wrap;justify-content:flex-end}
+nav a{text-decoration:none;color:var(--soft)}nav a:hover{color:var(--ink)}
+@media(max-width:560px){nav a:not(.cta-n){display:none}}
+.cta-n{color:var(--ink)!important;font-weight:700}
+
+.hero{position:relative;overflow:hidden;min-height:min(88vh,760px);display:grid;align-items:center}
+.glow{position:absolute;inset:-20%;background:
+radial-gradient(40% 35% at 20% 20%,var(--lav),transparent 70%),
+radial-gradient(35% 30% at 80% 25%,var(--rose),transparent 70%),
+radial-gradient(45% 40% at 70% 85%,var(--sage),transparent 70%),
+radial-gradient(25% 22% at 58% 55%,#ff2e7255,transparent 70%);filter:blur(30px)}
+.grain{position:absolute;inset:0;opacity:.18;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px;align-items:center;width:100%}
+.hero h1{font-size:clamp(38px,6.4vw,72px)}
+.hero p{font-size:18px;color:var(--soft);max-width:30ch;margin:18px 0 28px}
+#hero3d{width:100%;aspect-ratio:1;touch-action:none;cursor:grab}
+.hint{font-size:13px;color:var(--soft);text-align:center;margin-top:-10px}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr;padding-top:24px;padding-bottom:40px}.hero .txt{order:2}}
+
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;border:0;background:var(--pink);color:#fff;font-weight:700;text-decoration:none;font-size:16px}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+
+section{padding:88px 0}
+.lead{color:var(--soft);max-width:60ch;margin:0 0 36px;font-size:17px}
+.sample{font-size:13px;color:var(--soft);margin-top:18px}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:14px 14px 18px;text-align:left;color:inherit;transition:transform .3s}
+.card:hover{transform:translateY(-4px)}
+.card canvas{width:100%;aspect-ratio:1;border-radius:20px;background:radial-gradient(circle at 50% 45%,var(--rose),var(--lav) 70%)}
+.card h3{font-size:19px;margin:14px 4px 2px}.card small{color:var(--soft);margin:0 4px}
+
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;counter-reset:s}
+.step{border-radius:24px;padding:22px;background:var(--card);border:1px solid var(--line)}
+.step b{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--lav);margin-bottom:14px}
+.step:nth-child(4) b{background:var(--pink);color:#fff}
+.step h3{font-size:18px;margin-bottom:6px}.step p{margin:0;color:var(--soft);font-size:15px}
+
+.about{background:linear-gradient(135deg,var(--rose),var(--lav) 55%,var(--sage));}
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.about p{font-size:18px;max-width:46ch}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ph{aspect-ratio:3/4;border-radius:28px;background:#ffffff55;display:grid;place-items:center;color:var(--ink);font-size:14px;text-align:center;padding:10px;border:1.5px dashed #2a243044}
+@media(max-width:760px){.about .wrap{grid-template-columns:1fr}}
+
+details{border-bottom:1px solid var(--line);padding:18px 0}
+summary{font-weight:700;font-size:18px;cursor:pointer}
+details p{color:var(--soft);margin:10px 0 0;max-width:65ch}
+
+.contact{text-align:center}
+.contact h2{font-size:clamp(34px,6vw,60px)}
+.contact .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.contact .addr{color:var(--soft);margin-top:16px}
+
+footer{border-top:1px solid var(--line);padding:28px 0;font-size:14px;color:var(--soft)}
+footer .wrap{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between}
+footer nav{justify-content:flex-start}
+
+.wa{position:fixed;right:18px;bottom:18px;z-index:30;width:58px;height:58px;border-radius:50%;background:var(--pink);display:grid;place-items:center;box-shadow:0 8px 24px #ff2e7266}
+.wa svg{width:30px;height:30px;fill:#fff}
+
+dialog{border:0;padding:0;border-radius:32px;max-width:min(940px,94vw);width:100%;background:var(--bg);color:var(--ink);max-height:92vh}
+dialog::backdrop{background:#2a243066;backdrop-filter:blur(6px)}
+.dlg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.dlg .view{background:radial-gradient(circle at 50% 45%,var(--rose),var(--lav) 60%,var(--sage));position:relative}
+.dlg .view canvas{width:100%;aspect-ratio:1;display:block;touch-action:none;cursor:grab}
+.dlg .info{padding:28px;overflow:auto;max-height:92vh}
+.close{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:var(--card);color:var(--ink);font-size:22px;z-index:2}
+.meta{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:15px;margin:16px 0}
+.meta dt{color:var(--soft)}.meta dd{margin:0;font-weight:500}
+.sizes{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:8px;margin:10px 0}
+.sizes button{height:44px;border-radius:14px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font-weight:700}
+.sizes button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.link{background:none;border:0;padding:0;color:var(--ink);text-decoration:underline;font-size:15px}
+.guide{background:var(--card);border-radius:18px;padding:14px;margin:10px 0;font-size:15px;display:none}
+.guide.on{display:block}
+label{display:block;font-size:14px;font-weight:700;margin:12px 0 4px}
+input,textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.done{background:var(--card);border-radius:20px;padding:18px;margin-top:14px}
+@media(max-width:760px){.dlg{grid-template-columns:1fr}.dlg .view canvas{aspect-ratio:4/3}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="#inicio">bumi<span>.</span></a>
+  <nav><a href="#coleccion">Colección</a><a href="#como">Cómo funciona</a><a href="#sobre">Sobre Bumi</a><a class="cta-n" href="#contacto">Escríbenos</a></nav>
+</div></header>
+
+<main>
+<section class="hero" id="inicio" style="padding:0">
+  <div class="glow"></div><div class="grain"></div>
+  <div class="wrap">
+    <div class="txt">
+      <h1>Anillos de plata hechos para ti, uno a uno</h1>
+      <p>Elige tu diseño, dinos tu talla y lo hacemos a mano bajo pedido.</p>
+      <a class="btn" href="#coleccion">Ver la colección</a>
+    </div>
+    <div><canvas id="hero3d" aria-label="Anillo de plata en 3D; arrastra para girarlo"></canvas><div class="hint">Arrastra para girarlo</div></div>
+  </div>
+</section>
+
+<section id="coleccion"><div class="wrap">
+  <h2>Colección</h2>
+  <p class="lead">Cada anillo se fabrica cuando lo encargas. Toca uno para verlo en 3D y elegir tu talla.</p>
+  <div class="grid" id="grid"></div>
+  <p class="sample">Nombres y formas de ejemplo: se cambiarán por vuestros 7 anillos reales.</p>
+</div></section>
+
+<section id="como" style="padding-top:20px"><div class="wrap">
+  <h2>Cómo funciona</h2>
+  <p class="lead">Todo es bajo pedido y muy cercano: hablamos contigo antes de empezar.</p>
+  <div class="steps" id="steps"></div>
+</div></section>
+
+<section class="about" id="sobre"><div class="wrap">
+  <div>
+    <h2>Sobre Bumi</h2>
+    <p>Somos Angela y Rubén. Diseñamos cada anillo en cera y lo convertimos en plata, pieza a pieza, en Valencia.</p>
+    <p class="sample" style="color:inherit;opacity:.7">Texto de ejemplo: falta vuestra historia y qué significa «Bumi».</p>
+  </div>
+  <div class="duo"><div class="ph">Foto vuestra</div><div class="ph">Foto del proceso</div></div>
+</div></section>
+
+<section id="preguntas"><div class="wrap" style="max-width:860px">
+  <h2>Preguntas frecuentes</h2>
+  <details><summary>¿Cómo sé mi talla?</summary><p>Rodea el dedo con una tira de papel, marca donde se junta y mide la tira en milímetros. Tu talla es esa medida menos 40 (por ejemplo, 54 mm es la talla 14). Si dudas, escríbenos y te ayudamos.</p></details>
+  <details><summary>¿Cuánto tarda mi anillo?</summary><p>Alrededor de mes y medio desde que confirmamos el encargo.</p></details>
+  <details><summary>¿Cómo se paga?</summary><p>Por Bizum: una señal del 20% al confirmar el encargo y el resto antes de la entrega.</p></details>
+  <details><summary>¿Hacéis envíos?</summary><p>Sí. También puedes recogerlo en Valencia.</p></details>
+</div></section>
+
+<section class="contact" id="contacto"><div class="wrap">
+  <h2>Escríbenos para lo que sea</h2>
+  <p class="lead" style="margin:0 auto">Dudas, tallas, un regalo… te contestamos nosotros.</p>
+  <div class="row">
+    <a class="btn" href="https://wa.me/34647080804">WhatsApp</a>
+    <a class="btn ghost" href="mailto:bumiunic@gmail.com">Correo</a>
+    <a class="btn ghost" href="https://www.instagram.com/bumiunic/">Instagram</a>
+  </div>
+  <p class="addr">647 080 804 · bumiunic@gmail.com · @bumiunic</p>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <span>© Bumi · Hecho a mano en Valencia</span>
+  <nav><a href="#">Aviso legal</a><a href="#">Privacidad</a><a href="#">Cookies</a><a href="#">Envíos y cambios</a><a href="https://claude.ai/artifact/QjuXGj2WBQNVd3zxvQvhyi">Pizarra del proyecto</a></nav>
+</div></footer>
+
+<a class="wa" href="https://wa.me/34647080804" aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg></a>
+
+<dialog id="dlg" aria-label="Ficha del anillo">
+  <div class="dlg">
+    <div class="view"><button class="close" id="close" type="button" aria-label="Cerrar">×</button><canvas id="big" aria-label="Anillo en 3D; arrastra para girarlo"></canvas></div>
+    <div class="info">
+      <div id="pick">
+        <h2 id="dName" style="font-size:34px"></h2>
+        <p id="dDesc" style="color:var(--soft);margin:0"></p>
+        <dl class="meta"><dt>Material</dt><dd>Plata</dd><dt>Plazo</dt><dd>Unas 6 semanas</dd><dt>Precio</dt><dd>Por confirmar</dd><dt>Pago</dt><dd>Señal del 20% por Bizum</dd></dl>
+        <strong>Elige tu talla</strong>
+        <div class="sizes" id="sizes"></div>
+        <button class="link" type="button" id="gBtn">No sé mi talla</button>
+        <div class="guide" id="guide">Rodea el dedo con una tira de papel y mide la longitud en mm.
+          <label for="mm">Medida en mm</label><input id="mm" type="number" inputmode="decimal" min="40" max="75" placeholder="Por ejemplo, 54">
+          <p id="mmOut" style="margin:8px 0 0;font-weight:700"></p></div>
+        <div style="margin-top:18px"><button class="btn" id="order" type="button" disabled>Encargar este anillo</button></div>
+      </div>
+      <form id="form" hidden>
+        <h2 style="font-size:30px">Tu encargo</h2>
+        <p id="fSum" style="color:var(--soft);margin:4px 0 0"></p>
+        <label for="fName">Nombre</label><input id="fName" required autocomplete="name">
+        <label for="fCont">WhatsApp o correo</label><input id="fCont" required>
+        <label for="fNote">¿Algo que debamos saber?</label><textarea id="fNote" rows="3" placeholder="Es un regalo, lo recojo en Valencia…"></textarea>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><button class="btn" type="submit">Enviar encargo</button><button class="btn ghost" type="button" id="back">Volver</button></div>
+        <div class="done" id="done" hidden></div>
+      </form>
+    </div>
+  </div>
+</dialog>
+
+<script>
+{
+const rings=[
+ {n:'Anillo Nube',d:'Banda ancha y suave, de bordes redondeados.',w:.34,t:.13,wave:0,f:0},
+ {n:'Anillo Ola',d:'Una banda que ondula alrededor del dedo.',w:.22,t:.1,wave:.12,f:3},
+ {n:'Anillo Hilo',d:'Fino y delicado, para llevar a diario.',w:.1,t:.08,wave:0,f:0},
+ {n:'Anillo Pétalo',d:'Cinco suaves ondas como una flor.',w:.26,t:.11,wave:.09,f:5},
+ {n:'Anillo Gota',d:'Grueso y redondeado, como una gota de plata.',w:.2,t:.2,wave:0,f:0},
+ {n:'Anillo Marea',d:'Ondas largas y lentas.',w:.3,t:.1,wave:.16,f:2},
+ {n:'Anillo Rizo',d:'Muchas ondas pequeñas que atrapan la luz.',w:.16,t:.1,wave:.05,f:9}
+];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+
+function mesh(p){const U=110,V=26,P=[];for(let i=0;i<U;i++){const u=i/U*2*Math.PI,row=[];for(let j=0;j<V;j++){const v=j/V*2*Math.PI;const R=1+p.t*Math.cos(v);const y=p.w*Math.sin(v)+p.wave*Math.sin(p.f*u);row.push([R*Math.cos(u),y,R*Math.sin(u)])}P.push(row)}return {P,U,V}}
+const pastel=[[195,201,242],[242,207,230],[157,179,156],[255,255,255]];
+function draw(cv,m,yaw,pitch){
+ const dpr=Math.min(2,devicePixelRatio||1),W=cv.clientWidth,H=cv.clientHeight;if(!W)return;
+ if(cv.width!==Math.round(W*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
+ const c=cv.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,W,H);
+ const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch),s=Math.min(W,H)*.36;
+ const T=m.P.map(r=>r.map(([x,y,z])=>{let X=x*cy+z*sy,Z=-x*sy+z*cy;let Y=y*cp-Z*sp;Z=y*sp+Z*cp;const k=3.4/(3.4+Z);return [W/2+X*s*k,H/2-Y*s*k,Z,X,Y]}));
+ const F=[];
+ for(let i=0;i<m.U;i++)for(let j=0;j<m.V;j++){const a=T[i][j],b=T[(i+1)%m.U][j],d=T[i][(j+1)%m.V],e=T[(i+1)%m.U][(j+1)%m.V];
+  const ux=b[3]-a[3],uy=b[4]-a[4],uz=b[2]-a[2],vx=d[3]-a[3],vy=d[4]-a[4],vz=d[2]-a[2];
+  let nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx;const L=Math.hypot(nx,ny,nz)||1;nx/=L;ny/=L;nz/=L;if(nz>0){nx=-nx;ny=-ny;nz=-nz}
+  F.push([(a[2]+b[2]+d[2]+e[2])/4,a,b,e,d,nx,ny,nz,i,j])}
+ F.sort((p,q)=>q[0]-p[0]);
+ for(const f of F){const[,a,b,e,d,nx,ny,nz,i,j]=f;
+  const lam=Math.max(0,nx*-.4+ny*.6+-nz*.7),spec=Math.pow(Math.max(0,ny*.3+-nz*.95),28);
+  const t=(nx*.5+.5)*3,k=Math.floor(t)%4,fr=t-Math.floor(t),A=pastel[k],B=pastel[(k+1)%4];
+  const base=150+lam*80;const col=[0,1,2].map(q=>Math.min(255,Math.round(base*.62+(A[q]*(1-fr)+B[q]*fr)*.38+spec*120)));
+  c.fillStyle=c.strokeStyle=`rgb(${col})`;c.lineWidth=.6;c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.lineTo(e[0],e[1]);c.lineTo(d[0],d[1]);c.closePath();c.fill();c.stroke()}
+}
+function viewer(cv,p,auto){
+ let m=mesh(p),yaw=.6,pitch=.55,drag=null,run=true;
+ const frame=()=>{if(!run)return;if(auto&&!drag&&!reduce.matches)yaw+=.006;draw(cv,m,yaw,pitch);requestAnimationFrame(frame)};
+ cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY,yaw,pitch];cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing'});
+ cv.addEventListener('pointermove',e=>{if(!drag)return;yaw=drag[2]+(e.clientX-drag[0])*.01;pitch=Math.max(-1.4,Math.min(1.4,drag[3]+(e.clientY-drag[1])*.01));if(reduce.matches||!auto)draw(cv,m,yaw,pitch)});
+ const up=()=>{drag=null;cv.style.cursor='grab'};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+ requestAnimationFrame(frame);
+ return {set(q){m=mesh(q);draw(cv,m,yaw,pitch)},stop(){run=false},start(){if(!run){run=true;requestAnimationFrame(frame)}}};
+}
+viewer(document.getElementById('hero3d'),{w:.28,t:.12,wave:.08,f:3},true);
+
+const grid=document.getElementById('grid');
+grid.innerHTML=rings.map((r,i)=>`<button class="card" type="button" data-i="${i}"><canvas></canvas><h3>${r.n}</h3><small>Plata · bajo pedido</small></button>`).join('');
+const cards=[...grid.querySelectorAll('.card')];
+const drawCards=()=>cards.forEach((b,i)=>draw(b.querySelector('canvas'),mesh(rings[i]),.5+i*.3,.6));
+drawCards();new ResizeObserver(drawCards).observe(grid);
+
+document.getElementById('steps').innerHTML=[
+ ['Eliges','Tu anillo y tu talla, aquí en la web.'],
+ ['Nos lo envías','Un formulario corto con tu nombre y contacto.'],
+ ['Hablamos','Te escribimos por WhatsApp o correo para confirmarlo.'],
+ ['Señal del 20%','Por Bizum, y empezamos a hacerlo.'],
+ ['Te llega','En unas 6 semanas, a casa o en Valencia.']
+].map((s,i)=>`<div class="step"><b>${i+1}</b><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
+
+const dlg=document.getElementById('dlg'),big=document.getElementById('big');let bigV=null,cur=0,size=null;
+const sizes=document.getElementById('sizes'),order=document.getElementById('order');
+sizes.innerHTML=Array.from({length:15},(_,i)=>`<button type="button" aria-pressed="false">${i+8}</button>`).join('');
+function pickSize(n){size=n;[...sizes.children].forEach(b=>b.setAttribute('aria-pressed',String(+b.textContent===n)));order.disabled=!n;order.textContent=n?`Encargar en talla ${n}`:'Encargar este anillo'}
+sizes.addEventListener('click',e=>{if(e.target.tagName==='BUTTON')pickSize(+e.target.textContent)});
+document.getElementById('gBtn').onclick=()=>document.getElementById('guide').classList.toggle('on');
+document.getElementById('mm').addEventListener('input',e=>{const v=parseFloat(e.target.value),o=document.getElementById('mmOut');if(!(v>=48&&v<=62)){o.textContent=v?'Revisa la medida: las tallas van de 48 a 62 mm.':'';return}const t=Math.round(v-40);o.textContent='Tu talla es la '+t;pickSize(t)});
+const pick=document.getElementById('pick'),form=document.getElementById('form'),done=document.getElementById('done');
+function open(i){cur=i;const r=rings[i];document.getElementById('dName').textContent=r.n;document.getElementById('dDesc').textContent=r.d;pickSize(null);pick.hidden=false;form.hidden=true;done.hidden=true;
+ dlg.showModal();if(!bigV)bigV=viewer(big,r,true);else{bigV.set(r);bigV.start()}}
+grid.addEventListener('click',e=>{const b=e.target.closest('.card');if(b)open(+b.dataset.i)});
+document.getElementById('close').onclick=()=>dlg.close();
+dlg.addEventListener('close',()=>bigV&&bigV.stop());
+order.onclick=()=>{document.getElementById('fSum').textContent=`${rings[cur].n} · talla ${size}`;pick.hidden=true;form.hidden=false};
+document.getElementById('back').onclick=()=>{form.hidden=true;pick.hidden=false};
+form.addEventListener('submit',e=>{e.preventDefault();
+ const name=document.getElementById('fName').value.trim(),cont=document.getElementById('fCont').value.trim(),note=document.getElementById('fNote').value.trim();
+ const msg=`Hola Bumi, soy ${name}. Quiero encargar el ${rings[cur].n} en talla ${size}. Contacto: ${cont}.${note?' '+note:''}`;
+ done.hidden=false;done.innerHTML='';
+ const h=document.createElement('p');h.style.margin='0 0 10px';h.innerHTML='<strong>¡Gracias!</strong> En la web real tu encargo llegará a nuestra app y te escribiremos para confirmarlo. En esta prueba puedes enviárnoslo tú:';
+ const a=document.createElement('a');a.className='btn';a.href='https://wa.me/34647080804?text='+encodeURIComponent(msg);a.textContent='Enviar por WhatsApp';
+ const p=document.createElement('p');p.style.cssText='margin:10px 0 0;font-size:14px;color:var(--soft)';p.textContent='O por correo a bumiunic@gmail.com';
+ done.append(h,a,p);form.reset();});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
