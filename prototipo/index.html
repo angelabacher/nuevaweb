@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bumi · primera prueba de la web</title>
-<meta name="claude:search" content="Prototipo de la web de Bumi, una marca de anillos de plata hechos bajo pedido. Se ve cada anillo en 3D, se elige la talla y se envía el encargo por WhatsApp o correo. Estilo pastel difuminado con lavanda, rosa y verde salvia y un acento rosa intenso, con letra sin serifa.">
+<meta name="claude:search" content="Prototipo de la web de Bumi, una marca de anillos de plata hechos bajo pedido. Cada anillo se muestra en un vídeo corto en bucle, se elige la talla y se envía el encargo por WhatsApp o correo. Estilo pastel difuminado con lavanda, rosa y verde salvia y un acento rosa intenso, con letra sin serifa.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -42,7 +42,8 @@ radial-gradient(25% 22% at 58% 55%,#ff2e7255,transparent 70%);filter:blur(30px)}
 .hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px;align-items:center;width:100%}
 .hero h1{font-size:clamp(38px,6.4vw,72px)}
 .hero p{font-size:18px;color:var(--soft);max-width:30ch;margin:18px 0 28px}
-#hero3d{width:100%;aspect-ratio:1;touch-action:none;cursor:grab}
+#hero3d{width:100%;aspect-ratio:1;display:block}
+.vid{position:relative}.tag{position:absolute;left:12px;bottom:12px;font-size:13px;padding:3px 10px;border-radius:999px;background:#2a2430b3;color:#fff}
 .hint{font-size:13px;color:var(--soft);text-align:center;margin-top:-10px}
 @media(max-width:760px){.hero .wrap{grid-template-columns:1fr;padding-top:24px;padding-bottom:40px}.hero .txt{order:2}}
 
@@ -93,7 +94,7 @@ dialog{border:0;padding:0;border-radius:32px;max-width:min(940px,94vw);width:100
 dialog::backdrop{background:#2a243066;backdrop-filter:blur(6px)}
 .dlg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
 .dlg .view{background:radial-gradient(circle at 50% 45%,var(--rose),var(--lav) 60%,var(--sage));position:relative}
-.dlg .view canvas{width:100%;aspect-ratio:1;display:block;touch-action:none;cursor:grab}
+.dlg .view canvas{width:100%;aspect-ratio:1;display:block}
 .dlg .info{padding:28px;overflow:auto;max-height:92vh}
 .close{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:var(--card);color:var(--ink);font-size:22px;z-index:2}
 .meta{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:15px;margin:16px 0}
@@ -126,15 +127,15 @@ input,textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border-r
       <p>Elige tu diseño, dinos tu talla y lo hacemos a mano bajo pedido.</p>
       <a class="btn" href="#coleccion">Ver la colección</a>
     </div>
-    <div><canvas id="hero3d" aria-label="Anillo de plata en 3D; arrastra para girarlo"></canvas><div class="hint">Arrastra para girarlo</div></div>
+    <div class="vid"><canvas id="hero3d" aria-label="Vídeo del anillo girando"></canvas><span class="tag">Vídeo de ejemplo</span></div>
   </div>
 </section>
 
 <section id="coleccion"><div class="wrap">
   <h2>Colección</h2>
-  <p class="lead">Cada anillo se fabrica cuando lo encargas. Toca uno para verlo en 3D y elegir tu talla.</p>
+  <p class="lead">Cada anillo se fabrica cuando lo encargas. Toca uno para verlo en vídeo y elegir tu talla.</p>
   <div class="grid" id="grid"></div>
-  <p class="sample">Nombres y formas de ejemplo: se cambiarán por vuestros 7 anillos reales.</p>
+  <p class="sample">Nombres y vídeos de ejemplo: cada tarjeta mostrará un vídeo corto en bucle de vuestro anillo real.</p>
 </div></section>
 
 <section id="como" style="padding-top:20px"><div class="wrap">
@@ -181,7 +182,7 @@ input,textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border-r
 
 <dialog id="dlg" aria-label="Ficha del anillo">
   <div class="dlg">
-    <div class="view"><button class="close" id="close" type="button" aria-label="Cerrar">×</button><canvas id="big" aria-label="Anillo en 3D; arrastra para girarlo"></canvas></div>
+    <div class="view"><button class="close" id="close" type="button" aria-label="Cerrar">×</button><canvas id="big" aria-label="Vídeo del anillo"></canvas><span class="tag">Vídeo de ejemplo</span></div>
     <div class="info">
       <div id="pick">
         <h2 id="dName" style="font-size:34px"></h2>
@@ -221,7 +222,7 @@ const rings=[
 ];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 
-function mesh(p){const U=110,V=26,P=[];for(let i=0;i<U;i++){const u=i/U*2*Math.PI,row=[];for(let j=0;j<V;j++){const v=j/V*2*Math.PI;const R=1+p.t*Math.cos(v);const y=p.w*Math.sin(v)+p.wave*Math.sin(p.f*u);row.push([R*Math.cos(u),y,R*Math.sin(u)])}P.push(row)}return {P,U,V}}
+function mesh(p,U=110,V=26){const P=[];for(let i=0;i<U;i++){const u=i/U*2*Math.PI,row=[];for(let j=0;j<V;j++){const v=j/V*2*Math.PI;const R=1+p.t*Math.cos(v);const y=p.w*Math.sin(v)+p.wave*Math.sin(p.f*u);row.push([R*Math.cos(u),y,R*Math.sin(u)])}P.push(row)}return {P,U,V}}
 const pastel=[[195,201,242],[242,207,230],[157,179,156],[255,255,255]];
 function draw(cv,m,yaw,pitch){
  const dpr=Math.min(2,devicePixelRatio||1),W=cv.clientWidth,H=cv.clientHeight;if(!W)return;
@@ -241,22 +242,27 @@ function draw(cv,m,yaw,pitch){
   const base=150+lam*80;const col=[0,1,2].map(q=>Math.min(255,Math.round(base*.62+(A[q]*(1-fr)+B[q]*fr)*.38+spec*120)));
   c.fillStyle=c.strokeStyle=`rgb(${col})`;c.lineWidth=.6;c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.lineTo(e[0],e[1]);c.lineTo(d[0],d[1]);c.closePath();c.fill();c.stroke()}
 }
-function viewer(cv,p,auto){
+function viewer(cv,p,auto,dragable){
  let m=mesh(p),yaw=.6,pitch=.55,drag=null,run=true;
  const frame=()=>{if(!run)return;if(auto&&!drag&&!reduce.matches)yaw+=.006;draw(cv,m,yaw,pitch);requestAnimationFrame(frame)};
+if(dragable){
  cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY,yaw,pitch];cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing'});
  cv.addEventListener('pointermove',e=>{if(!drag)return;yaw=drag[2]+(e.clientX-drag[0])*.01;pitch=Math.max(-1.4,Math.min(1.4,drag[3]+(e.clientY-drag[1])*.01));if(reduce.matches||!auto)draw(cv,m,yaw,pitch)});
  const up=()=>{drag=null;cv.style.cursor='grab'};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+}
  requestAnimationFrame(frame);
  return {set(q){m=mesh(q);draw(cv,m,yaw,pitch)},stop(){run=false},start(){if(!run){run=true;requestAnimationFrame(frame)}}};
 }
-viewer(document.getElementById('hero3d'),{w:.28,t:.12,wave:.08,f:3},true);
+viewer(document.getElementById('hero3d'),{w:.28,t:.12,wave:.08,f:3},true,false);
 
 const grid=document.getElementById('grid');
-grid.innerHTML=rings.map((r,i)=>`<button class="card" type="button" data-i="${i}"><canvas></canvas><h3>${r.n}</h3><small>Plata · bajo pedido</small></button>`).join('');
+grid.innerHTML=rings.map((r,i)=>`<button class="card" type="button" data-i="${i}"><div class="vid"><canvas></canvas><span class="tag">Vídeo</span></div><h3>${r.n}</h3><small>Plata · bajo pedido</small></button>`).join('');
 const cards=[...grid.querySelectorAll('.card')];
-const drawCards=()=>cards.forEach((b,i)=>draw(b.querySelector('canvas'),mesh(rings[i]),.5+i*.3,.6));
+const cm=rings.map(r=>mesh(r,64,16)),ang=rings.map((_,i)=>.5+i*.3),vis=new Set();
+const drawCards=()=>cards.forEach((b,i)=>draw(b.querySelector('canvas'),cm[i],ang[i],.6));
 drawCards();new ResizeObserver(drawCards).observe(grid);
+const io=new IntersectionObserver(es=>es.forEach(e=>{const i=+e.target.dataset.i;e.isIntersecting?vis.add(i):vis.delete(i)}));cards.forEach(c=>io.observe(c));
+const loop=()=>{if(!reduce.matches&&!dlg.open)vis.forEach(i=>{ang[i]+=.008;draw(cards[i].querySelector('canvas'),cm[i],ang[i],.6)});requestAnimationFrame(loop)};
 
 document.getElementById('steps').innerHTML=[
  ['Eliges','Tu anillo y tu talla, aquí en la web.'],
@@ -266,7 +272,7 @@ document.getElementById('steps').innerHTML=[
  ['Te llega','En unas 6 semanas, a casa o en Valencia.']
 ].map((s,i)=>`<div class="step"><b>${i+1}</b><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
 
-const dlg=document.getElementById('dlg'),big=document.getElementById('big');let bigV=null,cur=0,size=null;
+const dlg=document.getElementById('dlg');requestAnimationFrame(loop);const big=document.getElementById('big');let bigV=null,cur=0,size=null;
 const sizes=document.getElementById('sizes'),order=document.getElementById('order');
 sizes.innerHTML=Array.from({length:15},(_,i)=>`<button type="button" aria-pressed="false">${i+8}</button>`).join('');
 function pickSize(n){size=n;[...sizes.children].forEach(b=>b.setAttribute('aria-pressed',String(+b.textContent===n)));order.disabled=!n;order.textContent=n?`Encargar en talla ${n}`:'Encargar este anillo'}
@@ -275,7 +281,7 @@ document.getElementById('gBtn').onclick=()=>document.getElementById('guide').cla
 document.getElementById('mm').addEventListener('input',e=>{const v=parseFloat(e.target.value),o=document.getElementById('mmOut');if(!(v>=48&&v<=62)){o.textContent=v?'Revisa la medida: las tallas van de 48 a 62 mm.':'';return}const t=Math.round(v-40);o.textContent='Tu talla es la '+t;pickSize(t)});
 const pick=document.getElementById('pick'),form=document.getElementById('form'),done=document.getElementById('done');
 function open(i){cur=i;const r=rings[i];document.getElementById('dName').textContent=r.n;document.getElementById('dDesc').textContent=r.d;pickSize(null);pick.hidden=false;form.hidden=true;done.hidden=true;
- dlg.showModal();if(!bigV)bigV=viewer(big,r,true);else{bigV.set(r);bigV.start()}}
+ dlg.showModal();if(!bigV)bigV=viewer(big,r,true,false);else{bigV.set(r);bigV.start()}}
 grid.addEventListener('click',e=>{const b=e.target.closest('.card');if(b)open(+b.dataset.i)});
 document.getElementById('close').onclick=()=>dlg.close();
 dlg.addEventListener('close',()=>bigV&&bigV.stop());
