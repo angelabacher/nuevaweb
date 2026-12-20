@@ -4,297 +4,309 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bumi · primera prueba de la web</title>
-<meta name="claude:search" content="Prototipo de la web de Bumi, una marca de anillos de plata hechos bajo pedido. Cada anillo se muestra en un vídeo corto en bucle, se elige la talla y se envía el encargo por WhatsApp o correo. Estilo pastel difuminado con lavanda, rosa y verde salvia y un acento rosa intenso, con letra sin serifa.">
+<meta name="claude:search" content="Prototipo de la web de Bumi, una marca de anillos de plata hechos bajo pedido. Diseño editorial minimalista con líneas finas, menú de etiquetas numeradas, texto grande en movimiento y una rejilla alterna de vídeos de cada anillo. Se abre la ficha de un anillo, se elige la talla y se envía el encargo por WhatsApp o correo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#f7f2f8,#1b1720);--ink:light-dark(#2a2430,#f3ecf5);--soft:light-dark(#6d6475,#b9afc0);
---lav:light-dark(#c3c9f2,#4a4a7a);--rose:light-dark(#f2cfe6,#6a3f5f);--sage:light-dark(#9db39c,#445a47);
---pink:#ff2e72;--card:light-dark(#ffffffb3,#2a2430b3);--line:light-dark(#2a243018,#f3ecf522)}
+--bg:light-dark(#fdfbfd,#141216);--ink:light-dark(#1f1b24,#f3eef5);--soft:light-dark(#77707e,#a69eae);--line:light-dark(#1f1b2426,#f3eef52e);
+--lav:#c3c9f2;--rose:#f2cfe6;--sage:#9db39c;--blush:#f7f2f8;--pink:#ff2e72}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
-html{scroll-padding-top:72px;scroll-behavior:smooth}
-a{color:inherit}
-h1,h2,h3{line-height:1.05;margin:0;font-weight:800;letter-spacing:-.02em}
-h2{font-size:clamp(30px,5vw,46px);margin-bottom:12px}
-.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
-button{font:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Inter Tight",Helvetica,Arial,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-weight:400;margin:0;line-height:1.05;letter-spacing:-.02em}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+small,.s{font-size:12px}
 
-header{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 70%,transparent);border-bottom:1px solid var(--line)}
-header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
-.logo{font-weight:800;font-size:26px;letter-spacing:-.04em;text-decoration:none}
-.logo span{color:var(--pink)}
-nav{display:flex;gap:18px;font-size:15px;flex-wrap:wrap;justify-content:flex-end}
-nav a{text-decoration:none;color:var(--soft)}nav a:hover{color:var(--ink)}
-@media(max-width:560px){nav a:not(.cta-n){display:none}}
-.cta-n{color:var(--ink)!important;font-weight:700}
+/* cabecera */
+.logo{display:block;text-align:center;letter-spacing:.42em;font-size:17px;padding:16px 0 14px;border-bottom:1px solid var(--line);padding-left:.42em}
 
-.hero{position:relative;overflow:hidden;min-height:min(88vh,760px);display:grid;align-items:center}
-.glow{position:absolute;inset:-20%;background:
-radial-gradient(40% 35% at 20% 20%,var(--lav),transparent 70%),
-radial-gradient(35% 30% at 80% 25%,var(--rose),transparent 70%),
-radial-gradient(45% 40% at 70% 85%,var(--sage),transparent 70%),
-radial-gradient(25% 22% at 58% 55%,#ff2e7255,transparent 70%);filter:blur(30px)}
-.grain{position:absolute;inset:0;opacity:.18;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px;align-items:center;width:100%}
-.hero h1{font-size:clamp(38px,6.4vw,72px)}
-.hero p{font-size:18px;color:var(--soft);max-width:30ch;margin:18px 0 28px}
-#hero3d{width:100%;aspect-ratio:1;display:block}
-.vid{position:relative}.tag{position:absolute;left:12px;bottom:12px;font-size:13px;padding:3px 10px;border-radius:999px;background:#2a2430b3;color:#fff}
-.hint{font-size:13px;color:var(--soft);text-align:center;margin-top:-10px}
-@media(max-width:760px){.hero .wrap{grid-template-columns:1fr;padding-top:24px;padding-bottom:40px}.hero .txt{order:2}}
+/* menú abierto */
+.menu{display:none;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line)}
+.menu.on{display:grid}
+.menu ul{list-style:none;margin:0;padding:12px;font-size:13px;line-height:1.55}
+.menu li a:hover{color:var(--pink)}
+.menu p{margin:0;padding:12px;border-left:1px solid var(--line);font-size:13px;max-width:60ch}
+.menu .foot{margin-top:16px}
 
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;border:0;background:var(--pink);color:#fff;font-weight:700;text-decoration:none;font-size:16px}
-.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
-.btn:disabled{opacity:.4;cursor:not-allowed}
+/* titular en movimiento + texto */
+.top{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line)}
+.marq{overflow:hidden;display:flex;align-items:center;min-height:120px}
+.marq div{white-space:nowrap;font-size:clamp(36px,5.4vw,72px);text-transform:uppercase;letter-spacing:-.02em;animation:m 32s linear infinite;padding-left:12px}
+@keyframes m{to{transform:translateX(-50%)}}
+.top p{margin:0;padding:12px;border-left:1px solid var(--line);font-size:13px;max-width:62ch}
 
-section{padding:88px 0}
-.lead{color:var(--soft);max-width:60ch;margin:0 0 36px;font-size:17px}
-.sample{font-size:13px;color:var(--soft);margin-top:18px}
+/* barra de etiquetas */
+.bar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);padding:9px 10px;display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--ink);border-radius:2px;padding:2px 7px;font-size:12px;line-height:1.4;background:var(--bg);min-height:24px;white-space:nowrap}
+.chip.on{background:var(--ink);color:var(--bg)}
+.chip:hover{background:var(--ink);color:var(--bg)}
+.bar2{border-top:1px solid var(--line);margin:9px -10px -9px;padding:9px 10px;width:calc(100% + 20px);display:flex;gap:6px;flex-wrap:wrap}
+@media(max-width:700px){.chip{min-height:32px;padding:4px 9px}}
 
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:14px 14px 18px;text-align:left;color:inherit;transition:transform .3s}
-.card:hover{transform:translateY(-4px)}
-.card canvas{width:100%;aspect-ratio:1;border-radius:20px;background:radial-gradient(circle at 50% 45%,var(--rose),var(--lav) 70%)}
-.card h3{font-size:19px;margin:14px 4px 2px}.card small{color:var(--soft);margin:0 4px}
+/* "vídeo" del anillo */
+.vid{position:relative;overflow:hidden;background:var(--g)}
+.vid::before{content:"";position:absolute;inset:-20%;background:var(--glow);filter:blur(28px)}
+.vid canvas{position:relative;display:block;width:100%;height:100%}
+.tag{position:absolute;left:10px;bottom:10px;font-size:11px;padding:1px 6px;border:1px solid #1f1b24;border-radius:2px;background:#fdfbfdcc;color:#1f1b24}
+.hero{height:min(78vh,720px)}
 
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;counter-reset:s}
-.step{border-radius:24px;padding:22px;background:var(--card);border:1px solid var(--line)}
-.step b{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--lav);margin-bottom:14px}
-.step:nth-child(4) b{background:var(--pink);color:#fff}
-.step h3{font-size:18px;margin-bottom:6px}.step p{margin:0;color:var(--soft);font-size:15px}
+/* rejilla alterna */
+.list{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border-bottom:1px solid var(--line)}
+.list>*{background:var(--bg)}
+.list .vid{aspect-ratio:4/3;cursor:pointer}
+.item{padding:12px 12px 20px;display:block}
+.item h3{font-size:clamp(28px,3.6vw,48px)}
+.item small{display:block;margin-top:8px;text-transform:uppercase}
+.item .more{display:block;font-size:12px;margin-top:2px}
+.item:hover h3{color:var(--pink)}
+@media(max-width:700px){.list{grid-template-columns:1fr}.list .vid{order:0}}
 
-.about{background:linear-gradient(135deg,var(--rose),var(--lav) 55%,var(--sage));}
-.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
-.about p{font-size:18px;max-width:46ch}
-.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.ph{aspect-ratio:3/4;border-radius:28px;background:#ffffff55;display:grid;place-items:center;color:var(--ink);font-size:14px;text-align:center;padding:10px;border:1.5px dashed #2a243044}
-@media(max-width:760px){.about .wrap{grid-template-columns:1fr}}
+/* secciones */
+.sec{border-bottom:1px solid var(--line)}
+.head{padding:12px;border-bottom:1px solid var(--line)}
+.head h2{font-size:clamp(28px,3.6vw,48px)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--line)}
+.cols>div{background:var(--bg);padding:12px 12px 26px}
+.cols b{font-weight:500;display:block;font-size:12px;margin-bottom:22px}
+.cols h3{font-size:22px;margin-bottom:6px}.cols p{margin:0;color:var(--soft);font-size:14px}
+.two{display:grid;grid-template-columns:1fr 1fr}
+.two>*{padding:12px}.two>*+*{border-left:1px solid var(--line)}
+.big{font-size:clamp(22px,2.6vw,32px);line-height:1.2;letter-spacing:-.01em;max-width:28ch;margin:0}
+.ph{aspect-ratio:4/3;background:linear-gradient(135deg,var(--rose),var(--lav) 60%,var(--sage));display:grid;place-items:center;font-size:12px;color:#1f1b24}
+details{border-bottom:1px solid var(--line);padding:12px}
+details:last-child{border:0}
+summary{cursor:pointer;font-size:20px;list-style:none}summary::before{content:"+ ";color:var(--soft)}details[open] summary::before{content:"– "}
+details p{margin:8px 0 0;color:var(--soft);max-width:65ch}
+.contact{padding:12px 12px 40px}
+.contact h2{font-size:clamp(44px,8vw,120px);text-transform:uppercase;margin-bottom:18px}
+.contact .row{display:flex;gap:6px;flex-wrap:wrap}
+.sample{color:var(--soft);font-size:12px;padding:8px 12px}
+@media(max-width:700px){.top,.menu,.two{grid-template-columns:1fr}.top p,.menu p,.two>*+*{border-left:0;border-top:1px solid var(--line)}}
 
-details{border-bottom:1px solid var(--line);padding:18px 0}
-summary{font-weight:700;font-size:18px;cursor:pointer}
-details p{color:var(--soft);margin:10px 0 0;max-width:65ch}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:12px;font-size:12px}
+footer nav{display:flex;gap:14px;flex-wrap:wrap}
 
-.contact{text-align:center}
-.contact h2{font-size:clamp(34px,6vw,60px)}
-.contact .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
-.contact .addr{color:var(--soft);margin-top:16px}
+/* ficha */
+#ficha{display:none}
+body.ring #ficha{display:grid}body.ring #home{display:none}
+#ficha{grid-template-columns:1.2fr 1fr;border-bottom:1px solid var(--line)}
+#ficha .vid{aspect-ratio:1;position:sticky;top:44px}
+#ficha .info{padding:12px 12px 32px;border-left:1px solid var(--line)}
+#ficha h1{font-size:clamp(36px,4.6vw,64px)}
+dl{display:grid;grid-template-columns:auto 1fr;margin:24px 0;border-top:1px solid var(--line)}
+dt,dd{margin:0;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}dt{color:var(--soft);padding-right:24px}
+.lbl{font-size:12px;margin:18px 0 8px}
+.sizes{display:flex;flex-wrap:wrap;gap:6px}
+.sizes .chip{min-width:36px;justify-content:center;min-height:32px}
+.link{background:none;border:0;padding:0;text-decoration:underline;font-size:13px;margin-top:10px}
+.guide{display:none;border:1px solid var(--line);padding:10px;margin-top:8px;font-size:13px}.guide.on{display:block}
+.cta{display:flex;justify-content:space-between;align-items:center;width:100%;margin-top:22px;min-height:52px;padding:0 14px;background:var(--pink);color:#fff;border:0;border-radius:2px;font-size:16px}
+.cta:disabled{background:var(--line);color:var(--soft);cursor:not-allowed}
+label{display:block;font-size:12px;margin:14px 0 4px}
+input,textarea{width:100%;font:inherit;font-size:16px;padding:10px;border:1px solid var(--line);border-radius:2px;background:transparent;color:var(--ink)}
+.done{border:1px solid var(--line);padding:12px;margin-top:14px;font-size:14px}
+@media(max-width:700px){#ficha{grid-template-columns:1fr}#ficha .vid{position:relative;top:0;aspect-ratio:auto;height:86vw}#ficha .info{border-left:0}}
 
-footer{border-top:1px solid var(--line);padding:28px 0;font-size:14px;color:var(--soft)}
-footer .wrap{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between}
-footer nav{justify-content:flex-start}
-
-.wa{position:fixed;right:18px;bottom:18px;z-index:30;width:58px;height:58px;border-radius:50%;background:var(--pink);display:grid;place-items:center;box-shadow:0 8px 24px #ff2e7266}
-.wa svg{width:30px;height:30px;fill:#fff}
-
-dialog{border:0;padding:0;border-radius:32px;max-width:min(940px,94vw);width:100%;background:var(--bg);color:var(--ink);max-height:92vh}
-dialog::backdrop{background:#2a243066;backdrop-filter:blur(6px)}
-.dlg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
-.dlg .view{background:radial-gradient(circle at 50% 45%,var(--rose),var(--lav) 60%,var(--sage));position:relative}
-.dlg .view canvas{width:100%;aspect-ratio:1;display:block}
-.dlg .info{padding:28px;overflow:auto;max-height:92vh}
-.close{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:var(--card);color:var(--ink);font-size:22px;z-index:2}
-.meta{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:15px;margin:16px 0}
-.meta dt{color:var(--soft)}.meta dd{margin:0;font-weight:500}
-.sizes{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:8px;margin:10px 0}
-.sizes button{height:44px;border-radius:14px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font-weight:700}
-.sizes button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.link{background:none;border:0;padding:0;color:var(--ink);text-decoration:underline;font-size:15px}
-.guide{background:var(--card);border-radius:18px;padding:14px;margin:10px 0;font-size:15px;display:none}
-.guide.on{display:block}
-label{display:block;font-size:14px;font-weight:700;margin:12px 0 4px}
-input,textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
-.done{background:var(--card);border-radius:20px;padding:18px;margin-top:14px}
-@media(max-width:760px){.dlg{grid-template-columns:1fr}.dlg .view canvas{aspect-ratio:4/3}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}}
+.wa{position:fixed;right:12px;bottom:12px;z-index:20;background:var(--pink);color:#fff;border-radius:2px;padding:8px 12px;font-size:13px}
+@media(prefers-reduced-motion:reduce){.marq div{animation:none}}
 </style>
 </head>
 <body>
-<header><div class="wrap">
-  <a class="logo" href="#inicio">bumi<span>.</span></a>
-  <nav><a href="#coleccion">Colección</a><a href="#como">Cómo funciona</a><a href="#sobre">Sobre Bumi</a><a class="cta-n" href="#contacto">Escríbenos</a></nav>
-</div></header>
+<a class="logo" href="#inicio" id="inicio">BUMI</a>
 
-<main>
-<section class="hero" id="inicio" style="padding:0">
-  <div class="glow"></div><div class="grain"></div>
-  <div class="wrap">
-    <div class="txt">
-      <h1>Anillos de plata hechos para ti, uno a uno</h1>
-      <p>Elige tu diseño, dinos tu talla y lo hacemos a mano bajo pedido.</p>
-      <a class="btn" href="#coleccion">Ver la colección</a>
+<nav class="menu" id="menu" aria-label="Menú">
+  <ul id="menuList"></ul>
+  <p>Bumi hace anillos de plata a mano, uno a uno y solo cuando alguien los encarga. Cada diseño nace en cera en Valencia y se convierte en plata para ti.<br><br>Escríbenos para lo que sea: WhatsApp 647 080 804 · bumiunic@gmail.com</p>
+</nav>
+
+<div class="top" id="topBand">
+  <div class="marq" aria-hidden="true"><div>Hecho a mano, bajo pedido — Fet a mà, per encàrrec — Made by hand, made to order — Hecho a mano, bajo pedido — Fet a mà, per encàrrec — Made by hand, made to order — </div></div>
+  <p>Bumi es un pequeño taller de anillos de plata. No tenemos stock: cada pieza se hace cuando la encargas, en tu talla, y tarda alrededor de mes y medio. Elige tu diseño, dinos tu talla y hablamos por WhatsApp o correo para confirmarlo.</p>
+</div>
+
+<div class="bar" id="bar"></div>
+
+<main id="home">
+  <div class="vid hero" data-r="7"><canvas aria-label="Vídeo de un anillo girando"></canvas><span class="tag">Vídeo de ejemplo</span></div>
+
+  <section id="coleccion" class="sec">
+    <div class="head"><h2>001 Colección</h2></div>
+    <div class="list" id="list"></div>
+    <p class="sample">Nombres y vídeos de ejemplo: cada casilla mostrará un vídeo corto en bucle de vuestro anillo real.</p>
+  </section>
+
+  <section id="como" class="sec">
+    <div class="head"><h2>002 Cómo funciona</h2></div>
+    <div class="cols" id="steps"></div>
+  </section>
+
+  <section id="sobre" class="sec">
+    <div class="head"><h2>003 Sobre Bumi</h2></div>
+    <div class="two">
+      <div><p class="big">Somos Angela y Rubén. Diseñamos cada anillo en cera y lo convertimos en plata, pieza a pieza, en Valencia.</p><p class="sample" style="padding:12px 0 0">Texto de ejemplo: falta vuestra historia y qué significa «Bumi».</p></div>
+      <div class="ph">Foto vuestra o del proceso</div>
     </div>
-    <div class="vid"><canvas id="hero3d" aria-label="Vídeo del anillo girando"></canvas><span class="tag">Vídeo de ejemplo</span></div>
+  </section>
+
+  <section id="preguntas" class="sec">
+    <div class="head"><h2>004 Preguntas</h2></div>
+    <details><summary>¿Cómo sé mi talla?</summary><p>Rodea el dedo con una tira de papel, marca donde se junta y mídela en milímetros. Tu talla es esa medida menos 40: 54 mm es la talla 14. Si dudas, escríbenos.</p></details>
+    <details><summary>¿Cuánto tarda mi anillo?</summary><p>Alrededor de mes y medio desde que confirmamos el encargo.</p></details>
+    <details><summary>¿Cómo se paga?</summary><p>Por Bizum: una señal del 20% al confirmar y el resto antes de la entrega.</p></details>
+    <details><summary>¿Hacéis envíos?</summary><p>Sí. También puedes recogerlo en Valencia.</p></details>
+  </section>
+
+  <section id="contacto" class="sec contact">
+    <h2>Escríbenos</h2>
+    <div class="row">
+      <a class="chip on" href="https://wa.me/34647080804">WhatsApp 647 080 804</a>
+      <a class="chip" href="mailto:bumiunic@gmail.com">bumiunic@gmail.com</a>
+      <a class="chip" href="https://www.instagram.com/bumiunic/">Instagram @bumiunic</a>
+    </div>
+  </section>
+</main>
+
+<section id="ficha" aria-live="polite">
+  <div class="vid" id="bigVid"><canvas aria-label="Vídeo del anillo"></canvas><span class="tag">Vídeo de ejemplo</span></div>
+  <div class="info">
+    <div id="pick">
+      <h1 id="fName"></h1>
+      <small id="fSub" style="text-transform:uppercase"></small>
+      <p id="fDesc" style="max-width:42ch;margin:14px 0 0"></p>
+      <dl><dt>Material</dt><dd>Plata</dd><dt>Plazo</dt><dd>Unas 6 semanas</dd><dt>Precio</dt><dd>Por confirmar</dd><dt>Pago</dt><dd>Señal del 20% por Bizum</dd><dt>Entrega</dt><dd>Envío o recogida en Valencia</dd></dl>
+      <div class="lbl">Talla</div>
+      <div class="sizes" id="sizes"></div>
+      <button class="link" type="button" id="gBtn">No sé mi talla</button>
+      <div class="guide" id="guide">Rodea el dedo con una tira de papel y mide la longitud en mm.
+        <label for="mm">Medida en mm</label><input id="mm" type="number" inputmode="decimal" min="40" max="75" placeholder="Por ejemplo, 54">
+        <p id="mmOut" style="margin:8px 0 0"></p></div>
+      <button class="cta" id="order" type="button" disabled><span id="orderTxt">Elige tu talla</span><span>→</span></button>
+    </div>
+    <form id="form" hidden>
+      <h1 style="font-size:40px">Tu encargo</h1>
+      <small id="sum" style="text-transform:uppercase"></small>
+      <label for="cName">Nombre</label><input id="cName" required autocomplete="name">
+      <label for="cCont">WhatsApp o correo</label><input id="cCont" required>
+      <label for="cNote">¿Algo que debamos saber?</label><textarea id="cNote" rows="3" placeholder="Es un regalo, lo recojo en Valencia…"></textarea>
+      <button class="cta" type="submit"><span>Enviar encargo</span><span>→</span></button>
+      <button class="link" type="button" id="back">Volver a la ficha</button>
+      <div class="done" id="done" hidden></div>
+    </form>
   </div>
 </section>
 
-<section id="coleccion"><div class="wrap">
-  <h2>Colección</h2>
-  <p class="lead">Cada anillo se fabrica cuando lo encargas. Toca uno para verlo en vídeo y elegir tu talla.</p>
-  <div class="grid" id="grid"></div>
-  <p class="sample">Nombres y vídeos de ejemplo: cada tarjeta mostrará un vídeo corto en bucle de vuestro anillo real.</p>
-</div></section>
+<footer>
+  <span>BUMI · Valencia</span>
+  <nav><a href="#contacto">Contacto</a><a href="#">Aviso legal</a><a href="#">Privacidad</a><a href="#">Envíos y cambios</a><a href="https://claude.ai/artifact/QjuXGj2WBQNVd3zxvQvhyi">Pizarra del proyecto</a></nav>
+</footer>
 
-<section id="como" style="padding-top:20px"><div class="wrap">
-  <h2>Cómo funciona</h2>
-  <p class="lead">Todo es bajo pedido y muy cercano: hablamos contigo antes de empezar.</p>
-  <div class="steps" id="steps"></div>
-</div></section>
-
-<section class="about" id="sobre"><div class="wrap">
-  <div>
-    <h2>Sobre Bumi</h2>
-    <p>Somos Angela y Rubén. Diseñamos cada anillo en cera y lo convertimos en plata, pieza a pieza, en Valencia.</p>
-    <p class="sample" style="color:inherit;opacity:.7">Texto de ejemplo: falta vuestra historia y qué significa «Bumi».</p>
-  </div>
-  <div class="duo"><div class="ph">Foto vuestra</div><div class="ph">Foto del proceso</div></div>
-</div></section>
-
-<section id="preguntas"><div class="wrap" style="max-width:860px">
-  <h2>Preguntas frecuentes</h2>
-  <details><summary>¿Cómo sé mi talla?</summary><p>Rodea el dedo con una tira de papel, marca donde se junta y mide la tira en milímetros. Tu talla es esa medida menos 40 (por ejemplo, 54 mm es la talla 14). Si dudas, escríbenos y te ayudamos.</p></details>
-  <details><summary>¿Cuánto tarda mi anillo?</summary><p>Alrededor de mes y medio desde que confirmamos el encargo.</p></details>
-  <details><summary>¿Cómo se paga?</summary><p>Por Bizum: una señal del 20% al confirmar el encargo y el resto antes de la entrega.</p></details>
-  <details><summary>¿Hacéis envíos?</summary><p>Sí. También puedes recogerlo en Valencia.</p></details>
-</div></section>
-
-<section class="contact" id="contacto"><div class="wrap">
-  <h2>Escríbenos para lo que sea</h2>
-  <p class="lead" style="margin:0 auto">Dudas, tallas, un regalo… te contestamos nosotros.</p>
-  <div class="row">
-    <a class="btn" href="https://wa.me/34647080804">WhatsApp</a>
-    <a class="btn ghost" href="mailto:bumiunic@gmail.com">Correo</a>
-    <a class="btn ghost" href="https://www.instagram.com/bumiunic/">Instagram</a>
-  </div>
-  <p class="addr">647 080 804 · bumiunic@gmail.com · @bumiunic</p>
-</div></section>
-</main>
-
-<footer><div class="wrap">
-  <span>© Bumi · Hecho a mano en Valencia</span>
-  <nav><a href="#">Aviso legal</a><a href="#">Privacidad</a><a href="#">Cookies</a><a href="#">Envíos y cambios</a><a href="https://claude.ai/artifact/QjuXGj2WBQNVd3zxvQvhyi">Pizarra del proyecto</a></nav>
-</div></footer>
-
-<a class="wa" href="https://wa.me/34647080804" aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg></a>
-
-<dialog id="dlg" aria-label="Ficha del anillo">
-  <div class="dlg">
-    <div class="view"><button class="close" id="close" type="button" aria-label="Cerrar">×</button><canvas id="big" aria-label="Vídeo del anillo"></canvas><span class="tag">Vídeo de ejemplo</span></div>
-    <div class="info">
-      <div id="pick">
-        <h2 id="dName" style="font-size:34px"></h2>
-        <p id="dDesc" style="color:var(--soft);margin:0"></p>
-        <dl class="meta"><dt>Material</dt><dd>Plata</dd><dt>Plazo</dt><dd>Unas 6 semanas</dd><dt>Precio</dt><dd>Por confirmar</dd><dt>Pago</dt><dd>Señal del 20% por Bizum</dd></dl>
-        <strong>Elige tu talla</strong>
-        <div class="sizes" id="sizes"></div>
-        <button class="link" type="button" id="gBtn">No sé mi talla</button>
-        <div class="guide" id="guide">Rodea el dedo con una tira de papel y mide la longitud en mm.
-          <label for="mm">Medida en mm</label><input id="mm" type="number" inputmode="decimal" min="40" max="75" placeholder="Por ejemplo, 54">
-          <p id="mmOut" style="margin:8px 0 0;font-weight:700"></p></div>
-        <div style="margin-top:18px"><button class="btn" id="order" type="button" disabled>Encargar este anillo</button></div>
-      </div>
-      <form id="form" hidden>
-        <h2 style="font-size:30px">Tu encargo</h2>
-        <p id="fSum" style="color:var(--soft);margin:4px 0 0"></p>
-        <label for="fName">Nombre</label><input id="fName" required autocomplete="name">
-        <label for="fCont">WhatsApp o correo</label><input id="fCont" required>
-        <label for="fNote">¿Algo que debamos saber?</label><textarea id="fNote" rows="3" placeholder="Es un regalo, lo recojo en Valencia…"></textarea>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><button class="btn" type="submit">Enviar encargo</button><button class="btn ghost" type="button" id="back">Volver</button></div>
-        <div class="done" id="done" hidden></div>
-      </form>
-    </div>
-  </div>
-</dialog>
+<a class="wa" href="https://wa.me/34647080804">WhatsApp</a>
 
 <script>
 {
 const rings=[
- {n:'Anillo Nube',d:'Banda ancha y suave, de bordes redondeados.',w:.34,t:.13,wave:0,f:0},
- {n:'Anillo Ola',d:'Una banda que ondula alrededor del dedo.',w:.22,t:.1,wave:.12,f:3},
- {n:'Anillo Hilo',d:'Fino y delicado, para llevar a diario.',w:.1,t:.08,wave:0,f:0},
- {n:'Anillo Pétalo',d:'Cinco suaves ondas como una flor.',w:.26,t:.11,wave:.09,f:5},
- {n:'Anillo Gota',d:'Grueso y redondeado, como una gota de plata.',w:.2,t:.2,wave:0,f:0},
- {n:'Anillo Marea',d:'Ondas largas y lentas.',w:.3,t:.1,wave:.16,f:2},
- {n:'Anillo Rizo',d:'Muchas ondas pequeñas que atrapan la luz.',w:.16,t:.1,wave:.05,f:9}
+ {n:'Nube',d:'Banda ancha y suave, de bordes redondeados.',s:'Banda ancha',w:.34,t:.13,wave:0,f:0},
+ {n:'Ola',d:'Una banda que ondula alrededor del dedo.',s:'Ondulado',w:.22,t:.1,wave:.12,f:3},
+ {n:'Hilo',d:'Fino y delicado, para llevar a diario.',s:'Fino',w:.1,t:.08,wave:0,f:0},
+ {n:'Pétalo',d:'Cinco suaves ondas como una flor.',s:'Ondulado',w:.26,t:.11,wave:.09,f:5},
+ {n:'Gota',d:'Grueso y redondeado, como una gota de plata.',s:'Grueso',w:.2,t:.2,wave:0,f:0},
+ {n:'Marea',d:'Ondas largas y lentas.',s:'Ondulado',w:.3,t:.1,wave:.16,f:2},
+ {n:'Rizo',d:'Muchas ondas pequeñas que atrapan la luz.',s:'Ondulado fino',w:.16,t:.1,wave:.05,f:9},
+ {n:'',w:.28,t:.12,wave:.08,f:3}
 ];
+const looks=[
+ ['linear-gradient(160deg,#c3c9f2,#f2cfe6)','radial-gradient(30% 30% at 70% 70%,#9db39c,transparent)'],
+ ['linear-gradient(160deg,#f2cfe6,#9db39c)','radial-gradient(25% 25% at 30% 30%,#ff2e7255,transparent)'],
+ ['linear-gradient(160deg,#9db39c,#c3c9f2)','radial-gradient(35% 35% at 60% 40%,#f2cfe6,transparent)'],
+ ['linear-gradient(160deg,#f7f2f8,#c3c9f2)','radial-gradient(30% 30% at 40% 60%,#f2cfe6,transparent)']];
+const num=i=>String(i+1).padStart(3,'0');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 
-function mesh(p,U=110,V=26){const P=[];for(let i=0;i<U;i++){const u=i/U*2*Math.PI,row=[];for(let j=0;j<V;j++){const v=j/V*2*Math.PI;const R=1+p.t*Math.cos(v);const y=p.w*Math.sin(v)+p.wave*Math.sin(p.f*u);row.push([R*Math.cos(u),y,R*Math.sin(u)])}P.push(row)}return {P,U,V}}
+/* anillo dibujado: hace de vídeo hasta tener los reales */
+function mesh(p,U=90,V=22){const P=[];for(let i=0;i<U;i++){const u=i/U*2*Math.PI,row=[];for(let j=0;j<V;j++){const v=j/V*2*Math.PI;const R=1+p.t*Math.cos(v);row.push([R*Math.cos(u),p.w*Math.sin(v)+p.wave*Math.sin(p.f*u),R*Math.sin(u)])}P.push(row)}return {P,U,V}}
 const pastel=[[195,201,242],[242,207,230],[157,179,156],[255,255,255]];
 function draw(cv,m,yaw,pitch){
- const dpr=Math.min(2,devicePixelRatio||1),W=cv.clientWidth,H=cv.clientHeight;if(!W)return;
- if(cv.width!==Math.round(W*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
+ const dpr=Math.min(2,devicePixelRatio||1),W=cv.clientWidth,H=cv.clientHeight;if(!W||!H)return;
+ if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
  const c=cv.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,W,H);
- const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch),s=Math.min(W,H)*.36;
+ const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch),s=Math.min(W,H)*.34;
  const T=m.P.map(r=>r.map(([x,y,z])=>{let X=x*cy+z*sy,Z=-x*sy+z*cy;let Y=y*cp-Z*sp;Z=y*sp+Z*cp;const k=3.4/(3.4+Z);return [W/2+X*s*k,H/2-Y*s*k,Z,X,Y]}));
  const F=[];
  for(let i=0;i<m.U;i++)for(let j=0;j<m.V;j++){const a=T[i][j],b=T[(i+1)%m.U][j],d=T[i][(j+1)%m.V],e=T[(i+1)%m.U][(j+1)%m.V];
   const ux=b[3]-a[3],uy=b[4]-a[4],uz=b[2]-a[2],vx=d[3]-a[3],vy=d[4]-a[4],vz=d[2]-a[2];
   let nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx;const L=Math.hypot(nx,ny,nz)||1;nx/=L;ny/=L;nz/=L;if(nz>0){nx=-nx;ny=-ny;nz=-nz}
-  F.push([(a[2]+b[2]+d[2]+e[2])/4,a,b,e,d,nx,ny,nz,i,j])}
+  F.push([(a[2]+b[2]+d[2]+e[2])/4,a,b,e,d,nx,ny,nz])}
  F.sort((p,q)=>q[0]-p[0]);
- for(const f of F){const[,a,b,e,d,nx,ny,nz,i,j]=f;
-  const lam=Math.max(0,nx*-.4+ny*.6+-nz*.7),spec=Math.pow(Math.max(0,ny*.3+-nz*.95),28);
-  const t=(nx*.5+.5)*3,k=Math.floor(t)%4,fr=t-Math.floor(t),A=pastel[k],B=pastel[(k+1)%4];
-  const base=150+lam*80;const col=[0,1,2].map(q=>Math.min(255,Math.round(base*.62+(A[q]*(1-fr)+B[q]*fr)*.38+spec*120)));
+ for(const[,a,b,e,d,nx,ny,nz]of F){
+  const lam=Math.max(0,nx*-.4+ny*.6-nz*.7),spec=Math.pow(Math.max(0,ny*.3-nz*.95),28);
+  const t=(nx*.5+.5)*3,k=Math.floor(t)%4,fr=t-Math.floor(t),A=pastel[k],B=pastel[(k+1)%4],base=150+lam*80;
+  const col=[0,1,2].map(q=>Math.min(255,Math.round(base*.62+(A[q]*(1-fr)+B[q]*fr)*.38+spec*120)));
   c.fillStyle=c.strokeStyle=`rgb(${col})`;c.lineWidth=.6;c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.lineTo(e[0],e[1]);c.lineTo(d[0],d[1]);c.closePath();c.fill();c.stroke()}
 }
-function viewer(cv,p,auto,dragable){
- let m=mesh(p),yaw=.6,pitch=.55,drag=null,run=true;
- const frame=()=>{if(!run)return;if(auto&&!drag&&!reduce.matches)yaw+=.006;draw(cv,m,yaw,pitch);requestAnimationFrame(frame)};
-if(dragable){
- cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY,yaw,pitch];cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing'});
- cv.addEventListener('pointermove',e=>{if(!drag)return;yaw=drag[2]+(e.clientX-drag[0])*.01;pitch=Math.max(-1.4,Math.min(1.4,drag[3]+(e.clientY-drag[1])*.01));if(reduce.matches||!auto)draw(cv,m,yaw,pitch)});
- const up=()=>{drag=null;cv.style.cursor='grab'};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
-}
- requestAnimationFrame(frame);
- return {set(q){m=mesh(q);draw(cv,m,yaw,pitch)},stop(){run=false},start(){if(!run){run=true;requestAnimationFrame(frame)}}};
-}
-viewer(document.getElementById('hero3d'),{w:.28,t:.12,wave:.08,f:3},true,false);
+const players=[];
+function player(el,ri,res){const look=looks[ri%4];el.style.setProperty('--g',look[0]);el.style.setProperty('--glow',look[1]);
+ const p={cv:el.querySelector('canvas'),m:mesh(rings[ri],...res),a:.5+ri*.4,vis:false,el,set(i){this.m=mesh(rings[i],90,22);const l=looks[i%4];el.style.setProperty('--g',l[0]);el.style.setProperty('--glow',l[1]);this.a=.5;draw(this.cv,this.m,this.a,.55)}};
+ players.push(p);io.observe(el);return p}
+const io=new IntersectionObserver(es=>es.forEach(e=>{const p=players.find(p=>p.el===e.target);if(p){p.vis=e.isIntersecting;draw(p.cv,p.m,p.a,.55)}}));
+const tick=()=>{if(!reduce.matches)players.forEach(p=>{if(p.vis&&p.el.offsetParent){p.a+=.007;draw(p.cv,p.m,p.a,.55)}});requestAnimationFrame(tick)};
+new ResizeObserver(()=>players.forEach(p=>draw(p.cv,p.m,p.a,.55))).observe(document.body);
 
-const grid=document.getElementById('grid');
-grid.innerHTML=rings.map((r,i)=>`<button class="card" type="button" data-i="${i}"><div class="vid"><canvas></canvas><span class="tag">Vídeo</span></div><h3>${r.n}</h3><small>Plata · bajo pedido</small></button>`).join('');
-const cards=[...grid.querySelectorAll('.card')];
-const cm=rings.map(r=>mesh(r,64,16)),ang=rings.map((_,i)=>.5+i*.3),vis=new Set();
-const drawCards=()=>cards.forEach((b,i)=>draw(b.querySelector('canvas'),cm[i],ang[i],.6));
-drawCards();new ResizeObserver(drawCards).observe(grid);
-const io=new IntersectionObserver(es=>es.forEach(e=>{const i=+e.target.dataset.i;e.isIntersecting?vis.add(i):vis.delete(i)}));cards.forEach(c=>io.observe(c));
-const loop=()=>{if(!reduce.matches&&!dlg.open)vis.forEach(i=>{ang[i]+=.008;draw(cards[i].querySelector('canvas'),cm[i],ang[i],.6)});requestAnimationFrame(loop)};
+/* menú y barra */
+const secs=[['coleccion','Colección'],['como','Cómo funciona'],['sobre','Sobre Bumi'],['preguntas','Preguntas'],['contacto','Contacto']];
+document.getElementById('menuList').innerHTML=secs.map((s,i)=>`<li><a href="#${s[0]}">${num(i)} ${s[1]}</a></li>`).join('')+'<li class="foot"><a href="#contacto">Contacto</a>, <a href="#">Aviso legal</a></li>';
+const bar=document.getElementById('bar'),menu=document.getElementById('menu'),top=document.getElementById('topBand');
+function drawBar(ri){
+ if(ri==null){bar.innerHTML='<button class="chip on" id="mBtn" type="button" aria-expanded="false">Menú</button>'+secs.map((s,i)=>`<a class="chip" href="#${s[0]}">${num(i)} ${s[1]}</a>`).join('');}
+ else{bar.innerHTML=`<button class="chip on" id="mBtn" type="button" aria-expanded="false">Menú</button><a class="chip on" href="#coleccion">001 Colección ×</a><a class="chip on" href="#coleccion">${num(ri)} ${rings[ri].n} ×</a>`+
+  `<div class="bar2">${rings.slice(0,7).map((r,i)=>`<a class="chip${i===ri?' on':''}" href="#anillo-${i+1}">${num(i)} ${r.n}</a>`).join('')}</div>`}
+ document.getElementById('mBtn').onclick=e=>{const on=menu.classList.toggle('on');top.style.display=on?'none':'';e.currentTarget.setAttribute('aria-expanded',on);if(on)scrollTo({top:0})};
+}
+menu.addEventListener('click',e=>{if(e.target.closest('a')){menu.classList.remove('on');top.style.display=''}});
+
+/* colección alterna */
+document.getElementById('list').innerHTML=rings.slice(0,7).map((r,i)=>{
+ const v=`<a class="vid" href="#anillo-${i+1}" data-r="${i}" aria-label="Ver ${r.n}"><canvas></canvas><span class="tag">Vídeo</span></a>`,
+ t=`<a class="item" href="#anillo-${i+1}"><h3>${num(i)} ${r.n}</h3><small>Plata · ${r.s}</small><span class="more">Ver y encargar</span></a>`;
+ return i%2?t+v:v+t}).join('');
+document.querySelectorAll('#home .vid').forEach(el=>player(el,+el.dataset.r,[64,16]));
+if(innerWidth<=700)document.querySelectorAll('.list .item').forEach(it=>{if(it.nextElementSibling?.classList.contains('vid'))it.parentNode.insertBefore(it.nextElementSibling,it)});
 
 document.getElementById('steps').innerHTML=[
- ['Eliges','Tu anillo y tu talla, aquí en la web.'],
- ['Nos lo envías','Un formulario corto con tu nombre y contacto.'],
- ['Hablamos','Te escribimos por WhatsApp o correo para confirmarlo.'],
- ['Señal del 20%','Por Bizum, y empezamos a hacerlo.'],
- ['Te llega','En unas 6 semanas, a casa o en Valencia.']
-].map((s,i)=>`<div class="step"><b>${i+1}</b><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
+ ['Eliges','Tu anillo y tu talla, aquí en la web.'],['Nos lo envías','Un formulario corto con tu nombre y contacto.'],
+ ['Hablamos','Te escribimos por WhatsApp o correo para confirmarlo.'],['Señal del 20%','Por Bizum, y empezamos a hacerlo.'],
+ ['Te llega','En unas 6 semanas, a casa o en Valencia.']].map((s,i)=>`<div><b>${num(i)}</b><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
 
-const dlg=document.getElementById('dlg');requestAnimationFrame(loop);const big=document.getElementById('big');let bigV=null,cur=0,size=null;
-const sizes=document.getElementById('sizes'),order=document.getElementById('order');
-sizes.innerHTML=Array.from({length:15},(_,i)=>`<button type="button" aria-pressed="false">${i+8}</button>`).join('');
-function pickSize(n){size=n;[...sizes.children].forEach(b=>b.setAttribute('aria-pressed',String(+b.textContent===n)));order.disabled=!n;order.textContent=n?`Encargar en talla ${n}`:'Encargar este anillo'}
+/* ficha */
+const big=player(document.getElementById('bigVid'),0,[90,22]);
+const sizes=document.getElementById('sizes'),order=document.getElementById('order'),pick=document.getElementById('pick'),form=document.getElementById('form'),done=document.getElementById('done');
+let cur=0,size=null;
+sizes.innerHTML=Array.from({length:15},(_,i)=>`<button class="chip" type="button" aria-pressed="false">${i+8}</button>`).join('');
+function pickSize(n){size=n;[...sizes.children].forEach(b=>{const on=+b.textContent===n;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});order.disabled=!n;document.getElementById('orderTxt').textContent=n?`Encargar en talla ${n}`:'Elige tu talla'}
 sizes.addEventListener('click',e=>{if(e.target.tagName==='BUTTON')pickSize(+e.target.textContent)});
 document.getElementById('gBtn').onclick=()=>document.getElementById('guide').classList.toggle('on');
 document.getElementById('mm').addEventListener('input',e=>{const v=parseFloat(e.target.value),o=document.getElementById('mmOut');if(!(v>=48&&v<=62)){o.textContent=v?'Revisa la medida: las tallas van de 48 a 62 mm.':'';return}const t=Math.round(v-40);o.textContent='Tu talla es la '+t;pickSize(t)});
-const pick=document.getElementById('pick'),form=document.getElementById('form'),done=document.getElementById('done');
-function open(i){cur=i;const r=rings[i];document.getElementById('dName').textContent=r.n;document.getElementById('dDesc').textContent=r.d;pickSize(null);pick.hidden=false;form.hidden=true;done.hidden=true;
- dlg.showModal();if(!bigV)bigV=viewer(big,r,true,false);else{bigV.set(r);bigV.start()}}
-grid.addEventListener('click',e=>{const b=e.target.closest('.card');if(b)open(+b.dataset.i)});
-document.getElementById('close').onclick=()=>dlg.close();
-dlg.addEventListener('close',()=>bigV&&bigV.stop());
-order.onclick=()=>{document.getElementById('fSum').textContent=`${rings[cur].n} · talla ${size}`;pick.hidden=true;form.hidden=false};
+order.onclick=()=>{document.getElementById('sum').textContent=`${num(cur)} ${rings[cur].n} · talla ${size}`;pick.hidden=true;form.hidden=false;done.hidden=true};
 document.getElementById('back').onclick=()=>{form.hidden=true;pick.hidden=false};
 form.addEventListener('submit',e=>{e.preventDefault();
- const name=document.getElementById('fName').value.trim(),cont=document.getElementById('fCont').value.trim(),note=document.getElementById('fNote').value.trim();
- const msg=`Hola Bumi, soy ${name}. Quiero encargar el ${rings[cur].n} en talla ${size}. Contacto: ${cont}.${note?' '+note:''}`;
+ const v=id=>document.getElementById(id).value.trim();
+ const msg=`Hola Bumi, soy ${v('cName')}. Quiero encargar el anillo ${rings[cur].n} en talla ${size}. Contacto: ${v('cCont')}.${v('cNote')?' '+v('cNote'):''}`;
  done.hidden=false;done.innerHTML='';
- const h=document.createElement('p');h.style.margin='0 0 10px';h.innerHTML='<strong>¡Gracias!</strong> En la web real tu encargo llegará a nuestra app y te escribiremos para confirmarlo. En esta prueba puedes enviárnoslo tú:';
- const a=document.createElement('a');a.className='btn';a.href='https://wa.me/34647080804?text='+encodeURIComponent(msg);a.textContent='Enviar por WhatsApp';
- const p=document.createElement('p');p.style.cssText='margin:10px 0 0;font-size:14px;color:var(--soft)';p.textContent='O por correo a bumiunic@gmail.com';
- done.append(h,a,p);form.reset();});
+ const p=document.createElement('p');p.style.margin='0 0 10px';p.textContent='Gracias. En la web real tu encargo llegará a nuestra app y te escribiremos para confirmarlo. En esta prueba puedes enviárnoslo tú:';
+ const a=document.createElement('a');a.className='chip on';a.href='https://wa.me/34647080804?text='+encodeURIComponent(msg);a.textContent='Enviar por WhatsApp';
+ const q=document.createElement('p');q.style.cssText='margin:10px 0 0;color:var(--soft)';q.textContent='O por correo a bumiunic@gmail.com';
+ done.append(p,a,q);form.reset()});
+
+/* rutas: #anillo-N abre la ficha */
+function route(){const m=/^#anillo-([1-7])$/.exec(location.hash);
+ menu.classList.remove('on');top.style.display='';
+ if(m){cur=+m[1]-1;const r=rings[cur];document.body.classList.add('ring');document.getElementById('fName').textContent=`${num(cur)} ${r.n}`;document.getElementById('fSub').textContent='Plata · '+r.s;document.getElementById('fDesc').textContent=r.d;
+  pickSize(null);pick.hidden=false;form.hidden=true;big.set(cur);drawBar(cur);scrollTo({top:0})}
+ else{document.body.classList.remove('ring');drawBar(null);const t=location.hash&&document.querySelector(location.hash);if(t)t.scrollIntoView()}}
+addEventListener('hashchange',route);route();
+requestAnimationFrame(tick);
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
